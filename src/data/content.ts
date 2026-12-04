@@ -496,7 +496,7 @@ export const tools: { slug: string; name: string; text: string; href: string; ct
   {
     slug: 'planner',
     name: 'Planner',
-    text: 'A personal planner that brings calendars, projects, to-dos and hours together in one week view.',
+    text: 'One place to run the week: synced calendars, to-dos and meeting notes filed by project, a drawer for ideas, and an AI assistant that helps plan the days.',
     href: 'https://juliaggoenaga.github.io/Planner/',
     cta: 'Open the app',
   },
