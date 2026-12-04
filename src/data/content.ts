@@ -468,3 +468,36 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/in/julia-g%C3%B3mez-goenaga-52a097155/',
   instagram: 'https://www.instagram.com/mrsj.print/',
 };
+
+// --- Herramientas desarrolladas ----------------------------------------------
+// Imagen en src/assets/tools/<slug>.jpg e icono en src/assets/logos/<slug>.svg
+export const tools: { slug: string; name: string; text: string; href: string; cta: string }[] = [
+  {
+    slug: 'diagram-studio',
+    name: 'Diagram Studio',
+    text: 'An editor for research figures: boxes, groups and arrows laid out on a grid, with versions and export for papers.',
+    href: 'https://juliaggoenaga.github.io/DiagramStudio/',
+    cta: 'Open the app',
+  },
+  {
+    slug: 'flex',
+    name: 'FLEX',
+    text: 'A Rhino plugin for facade analysis: it generates families of shading systems and compares their performance while you design.',
+    href: 'work/flex/',
+    cta: 'More about FLEX',
+  },
+  {
+    slug: 'climate-analysis',
+    name: 'Climate analysis',
+    text: 'From an EPW weather file to ready-to-use boards: comfort, temperature and radiation, solar charts and shadows in 3D.',
+    href: 'https://juliaggoenaga.github.io/Climate_analysis/',
+    cta: 'Open the app',
+  },
+  {
+    slug: 'planner',
+    name: 'Planner',
+    text: 'A personal planner that brings calendars, projects, to-dos and hours together in one week view.',
+    href: 'https://juliaggoenaga.github.io/Planner/',
+    cta: 'Open the app',
+  },
+];

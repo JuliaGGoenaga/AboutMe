@@ -1,0 +1,140 @@
+---
+// Herramientas desarrolladas: icono dibujado a mano, nombre, una frase y su captura.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { tools } from '../data/content';
+import { url } from '../lib/images';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/tools/*.jpg', { eager: true });
+const icons = import.meta.glob<string>('../assets/logos/*.svg', { query: '?raw', import: 'default', eager: true });
+const link = (h: string) => (h.startsWith('http') ? h : url(h));
+---
+
+<section id="tools" class="tools" aria-labelledby="tools-title">
+  <h2 id="tools-title">Tools</h2>
+  <p class="lead">Tools I have developed to design, analyse and organise the work.</p>
+  <ul>
+    {
+      tools.map((t) => (
+        <li>
+          <a href={link(t.href)}>
+            <header>
+              <span class="icon" set:html={icons[`../assets/logos/${t.slug}.svg`] ?? ''} />
+              <div>
+                <h3>{t.name}</h3>
+                <p>{t.text}</p>
+              </div>
+            </header>
+            <figure>
+              <Image src={shots[`../assets/tools/${t.slug}.jpg`].default} alt={`${t.name}, screenshot`} widths={[640, 1200, 1800]} sizes="(max-width: 800px) 100vw, 50vw" />
+            </figure>
+            <span class="cta">{t.cta} →</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .tools {
+    padding: clamp(72px, 10vw, 128px) var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(32px, 4.5vw, 56px);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .lead {
+    max-width: 60ch;
+    font-size: clamp(18px, 1.5vw, 21px);
+    color: var(--ink-2);
+    margin: 16px 0 0;
+  }
+  ul {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 40px;
+  }
+  a {
+    display: grid;
+    gap: 16px;
+    text-decoration: none;
+    padding-top: 16px;
+    border-top: 1px solid var(--ink);
+  }
+  header {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .icon {
+    display: block;
+    width: 64px;
+    height: 64px;
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+  .icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  h3 {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 560;
+    letter-spacing: -0.015em;
+  }
+  header p {
+    margin: 4px 0 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    max-width: 52ch;
+  }
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 0.4s ease;
+  }
+  .cta {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  a:hover .icon,
+  a:hover h3,
+  a:hover .cta {
+    color: var(--minio);
+  }
+  a:hover figure :global(img) {
+    transform: scale(1.02);
+  }
+  @media (max-width: 800px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+    header {
+      grid-template-columns: 48px 1fr;
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+    }
+  }
+</style>
