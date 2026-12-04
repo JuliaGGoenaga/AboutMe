@@ -480,7 +480,7 @@ export const conferences: {
     href: 'https://futureofconstruction.ethz.ch/programme/posters.html',
   },
   {
-    year: '', // TODO año
+    year: '2026',
     title: 'Workshop on façade analysis',
     type: 'Workshop',
     venue: 'University of Florida · Universidad de Navarra',
