@@ -232,7 +232,7 @@ export const work: WorkItem[] = [
     text: [
       'Research on the solar chart as a topology that represents the whole facade. Mapped on the solar chart, the facade becomes the input of a predictive model that estimates daylight and solar loads, and shows possible results of the design options.', // TODO
     ],
-    links: [{ label: 'Preprint: From shading masks to surrogate frameworks (SSRN)', href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6530551' }],
+    links: [{ label: 'Poster: AI-Enhanced Topological Encoding for Real-Time Envelope Performance Design (Future of Construction 2026, ETH Zurich)', href: 'https://doi.org/10.3929/ethz-c-000799868' }],
   },
 ];
 
@@ -426,18 +426,18 @@ export const archivePending: { group: 'etsam' | 'unav'; title: string; subtitle:
 export const publications: {
   year: string;
   title: string;
-  type: 'Journal article' | 'Preprint' | 'Thesis' | 'Article';
+  type: 'Journal article' | 'Conference poster' | 'Thesis' | 'Article';
   venue: string;
   authors?: string;
   href?: string;
 }[] = [
   {
     year: '2026',
-    title: 'From shading masks to surrogate frameworks: a topological approach for performance-driven envelope design',
-    type: 'Preprint',
-    venue: 'SSRN',
-    authors: 'J. Gómez Goenaga, S. Gao, A. Monge-Barrio, S. M. Noorani, A. Villanueva Peñalver, B. Nory, K. Saldaña Ochoa',
-    href: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6530551',
+    title: 'AI-Enhanced Topological Encoding for Real-Time Envelope Performance Design',
+    type: 'Conference poster',
+    venue: 'Future of Construction 2026, ETH Zurich (poster 44)',
+    authors: 'J. Gómez Goenaga, S. Gao, M. Noorani, A. Monge-Barrio, A. Villanueva Peñalver, B. Nory, K. Saldaña Ochoa',
+    href: 'https://doi.org/10.3929/ethz-c-000799868',
   },
   {
     year: '2026',
@@ -460,6 +460,30 @@ export const publications: {
     type: 'Thesis',
     venue: 'Bachelor thesis, ETSAM, Universidad Politécnica de Madrid',
     href: 'https://oa.upm.es/68305/',
+  },
+];
+
+// Conferencias, charlas y talleres
+export const conferences: {
+  year: string;
+  title: string;
+  type: string;
+  venue: string;
+  text?: string;
+  href?: string;
+}[] = [
+  {
+    year: '2026',
+    title: 'Future of Construction 2026: Construction of Future/s',
+    type: 'Poster',
+    venue: 'ETH Zurich',
+    href: 'https://futureofconstruction.ethz.ch/programme/posters.html',
+  },
+  {
+    year: '', // TODO año
+    title: 'Workshop on façade analysis',
+    type: 'Workshop',
+    venue: 'University of Florida · Universidad de Navarra',
   },
 ];
 

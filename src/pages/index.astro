@@ -4,7 +4,7 @@ import Soleamiento from '../components/Soleamiento.astro';
 import Network from '../components/Network.astro';
 import Lines from '../components/Lines.astro';
 import Tools from '../components/Tools.astro';
-import { publications, contact } from '../data/content';
+import { publications, conferences, contact } from '../data/content';
 
 const affiliations = ['IDOM', 'Universidad de Navarra', 'University of Florida', 'ETSAM, Universidad Politécnica de Madrid'];
 ---
@@ -68,6 +68,28 @@ const affiliations = ['IDOM', 'Universidad de Navarra', 'University of Florida',
               </td>
               <td>{p.type}</td>
               <td>{p.venue}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section id="conferences" class="section">
+    <h2>Conferences</h2>
+    <p class="lead">Talks, posters and workshops.</p>
+    <table class="pubs">
+      <thead>
+        <tr><th>Year</th><th>Title</th><th>Type</th><th>Where</th></tr>
+      </thead>
+      <tbody>
+        {
+          conferences.map((c) => (
+            <tr>
+              <td>{c.year}</td>
+              <td>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</td>
+              <td>{c.type}</td>
+              <td>{c.venue}</td>
             </tr>
           ))
         }
